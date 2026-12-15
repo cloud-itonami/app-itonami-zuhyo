@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-zuhyo
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamizuhyo.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-zuhyo")
+  (:iri-base "https://itonami.cloud/ns/itonami-zuhyo#")
+
+  (class :itonami-zuhyo/ZuhyoDeck
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-zuhyo/DomainGovernedArtifact])
+    (:primary-key :itonami-zuhyo/entityId)
+    (:required [:itonami-zuhyo/entityId :itonami-zuhyo/deckTitle :itonami-zuhyo/slideCount :itonami-zuhyo/isPublished :itonami-zuhyo/lastModifiedAt])
+    (:invariant "A deck must transition through draft -> compiled -> published; no backward transition without explicit retraction.")
+    (:meaning "Governs the lifecycle states of a Zuhyo deck from draft through publication."))
+
+  (class :itonami-zuhyo/ZuhyoSlideSurface
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-zuhyo/DomainGovernedArtifact])
+    (:primary-key :itonami-zuhyo/entityId)
+    (:required [:itonami-zuhyo/entityId :itonami-zuhyo/surfaceIndex :itonami-zuhyo/wasmModulePath :itonami-zuhyo/renderMode :itonami-zuhyo/isInteractive])
+    (:invariant "Every WasmArtifact must have at least one PublicationRecord with a valid didIdentifier before release gate opens.")
+    (:meaning "Ensures every Wasm artifact carries verifiable build and publication provenance."))
+
+  (class :itonami-zuhyo/ZuhyoWasmArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-zuhyo/DomainGovernedArtifact])
+    (:primary-key :itonami-zuhyo/entityId)
+    (:required [:itonami-zuhyo/entityId :itonami-zuhyo/artifactName :itonami-zuhyo/byteSize :itonami-zuhyo/buildTimestamp :itonami-zuhyo/targetPlatform])
+    (:invariant "No artifact may cross a host boundary where consentRequired is true without an explicit user consent record.")
+    (:meaning "Enforces consent and migration gates at app/host boundaries per the shared office dapps design."))
+
+  (class :itonami-zuhyo/ZuhyoPublicationRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-zuhyo/DomainGovernedArtifact])
+    (:primary-key :itonami-zuhyo/entityId)
+    (:required [:itonami-zuhyo/entityId :itonami-zuhyo/publicationId :itonami-zuhyo/publishedAt :itonami-zuhyo/isPublic :itonami-zuhyo/didIdentifier])
+    (:invariant "Each SlideSurface must reference exactly one WasmArtifact whose targetPlatform matches the surface's renderMode.")
+    (:meaning "Defines the rendering contract between slide surfaces and their backing Wasm modules."))
+
+  (class :itonami-zuhyo/ZuhyoAppviewComponent
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-zuhyo/DomainGovernedArtifact])
+    (:primary-key :itonami-zuhyo/entityId)
+    (:required [:itonami-zuhyo/entityId :itonami-zuhyo/componentName :itonami-zuhyo/runtimePinVersion :itonami-zuhyo/isPlaceholder :itonami-zuhyo/bundleSizeKb])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A CLJS-based appview component serving as a placeholder or runtime surface for the Zuhyo dapp."))
+
+  (class :itonami-zuhyo/ZuhyoHostBoundary
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-zuhyo/DomainGovernedArtifact])
+    (:primary-key :itonami-zuhyo/entityId)
+    (:required [:itonami-zuhyo/entityId :itonami-zuhyo/boundaryName :itonami-zuhyo/consentRequired :itonami-zuhyo/migrationVersion :itonami-zuhyo/releaseGateStatus])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Definition of the app/host boundary governing state, migration, consent, and release gates per the shared office dapps design."))
+
+  (relation :itonami-zuhyo/deckContainsSlideSurface
+    (:from :itonami-zuhyo/ZuhyoDeck)
+    (:to :itonami-zuhyo/ZuhyoSlideSurface)
+    (:foreign-key :itonami-zuhyo/entityId))
+
+  (relation :itonami-zuhyo/slideSurfaceBackedByWasmArtifact
+    (:from :itonami-zuhyo/ZuhyoSlideSurface)
+    (:to :itonami-zuhyo/ZuhyoWasmArtifact)
+    (:foreign-key :itonami-zuhyo/entityId))
+
+  (relation :itonami-zuhyo/wasmArtifactHasPublicationRecord
+    (:from :itonami-zuhyo/ZuhyoWasmArtifact)
+    (:to :itonami-zuhyo/ZuhyoPublicationRecord)
+    (:foreign-key :itonami-zuhyo/entityId))
+
+  (relation :itonami-zuhyo/appviewComponentServesDeck
+    (:from :itonami-zuhyo/ZuhyoAppviewComponent)
+    (:to :itonami-zuhyo/ZuhyoDeck)
+    (:foreign-key :itonami-zuhyo/entityId))
+
+  (relation :itonami-zuhyo/hostBoundaryGatesWasmArtifact
+    (:from :itonami-zuhyo/ZuhyoHostBoundary)
+    (:to :itonami-zuhyo/ZuhyoWasmArtifact)
+    (:foreign-key :itonami-zuhyo/entityId))
+
+  (action :itonami-zuhyo/publish-zuhyo-deck
+    (:target :itonami-zuhyo/ZuhyoDeck)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a Zuhyo deck as published and triggers publication record creation."))
+
+  (action :itonami-zuhyo/compile-slide-surface-wasm
+    (:target :itonami-zuhyo/ZuhyoSlideSurface)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Invokes Amu selfhost to compile a slide surface into a Wasm artifact."))
+
+  (action :itonami-zuhyo/register-wasm-publication
+    (:target :itonami-zuhyo/ZuhyoWasmArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a publication record with provenance for a compiled Wasm artifact."))
+
+  (action :itonami-zuhyo/qualify-host-boundary
+    (:target :itonami-zuhyo/ZuhyoHostBoundary)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs QEMU qualification checks against a host boundary definition."))
+
+  (action :itonami-zuhyo/update-appview-runtime-pin
+    (:target :itonami-zuhyo/ZuhyoAppviewComponent)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Updates the actor-runtime pin version for an appview component."))
+
+)
