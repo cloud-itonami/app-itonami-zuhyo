@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-zuhyo-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiZuhyo",
+  "ontologySha256": "1e66719a096f2d31ff775e6b0902cdc40c015d9b05e3592b9585109178ed16bf",
+  "ontologyMetadataSha256": "0bed7055d85186cae61bc73f87c70fb83957d607934f8e6f26f5a68bcf699063",
+  "sdkTreeSha256": "16d3c84e5bcdabe646dd72a900495073b404f602dc410e05da8571d995317498",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "f785d008c4a0d08e8489d9dedbea6d467172a606025144cbea243c61b48b14ae"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "81db127f2e68e78aa94e1210441e7efcc69917323cdb18834b459ca30fda9ae0"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "b63fecc65da95cdd57aab77a62fed03f0e60585381ce2a025669797db02f2dd0"
+    },
+    {
+      "path": "sdk/ontology/actions/compileSlideSurfaceWasm.ts",
+      "sha256": "ce042256db46f9bff14c910e4325a95fededf511373da4816fcde695d13a572b"
+    },
+    {
+      "path": "sdk/ontology/actions/publishZuhyoDeck.ts",
+      "sha256": "12afb06d15d0876a3fbd12d86aee2d8847bea0ae1a1eee7daf9affbdefef1932"
+    },
+    {
+      "path": "sdk/ontology/actions/qualifyHostBoundary.ts",
+      "sha256": "a88e14c55e51e033d6d05e85b0566265b79760c05d837321addbbb699377ca52"
+    },
+    {
+      "path": "sdk/ontology/actions/registerWasmPublication.ts",
+      "sha256": "ee6a3df334b5c11bd79acbbea90fa3824f3a70f749695c969b88c258fbc5a240"
+    },
+    {
+      "path": "sdk/ontology/actions/updateAppviewRuntimePin.ts",
+      "sha256": "466bd6aed6d3d957b19ee5e588e773dfa94f8e08756a33ec3ec56ace391cd8b3"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "86df910f43d8918a3d08521bbeeb31b727a2ddf07f4cd238216e7592d67063b0"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "643dd3a09f2a17ac950f682033aed880d7882ece46542c94ea84c7d2acda81ba"
+    },
+    {
+      "path": "sdk/ontology/objects/ZuhyoAppviewComponent.ts",
+      "sha256": "c3779254f02e494db2408cb2d72f2d63e9a4fbe2b9ef14b09da3db47c83582e6"
+    },
+    {
+      "path": "sdk/ontology/objects/ZuhyoDeck.ts",
+      "sha256": "512e55ec1336312310b2edf2f0aeadeff908baa31977050837c0a3ae6df15b2a"
+    },
+    {
+      "path": "sdk/ontology/objects/ZuhyoHostBoundary.ts",
+      "sha256": "a16cee6fb928913afe15353fa1b508859378e71b8bb4e8cdc6199b020e21bd32"
+    },
+    {
+      "path": "sdk/ontology/objects/ZuhyoPublicationRecord.ts",
+      "sha256": "ea0c84d983b6eb9c0fd295e9227458aac4a7ac9007bdd342605fbf412071186c"
+    },
+    {
+      "path": "sdk/ontology/objects/ZuhyoSlideSurface.ts",
+      "sha256": "a200ddc6a3397888153eb9b2c3b2b11894677b09dde62771014683b025c3015b"
+    },
+    {
+      "path": "sdk/ontology/objects/ZuhyoWasmArtifact.ts",
+      "sha256": "2519967c6b3566888104af4fbe09d534e5c602fed8c69c63ce2fc360b3900c13"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
