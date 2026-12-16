@@ -1,5 +1,5 @@
 export { compileSlideSurfaceWasm } from './actions/compileSlideSurfaceWasm.js';
+export { evaluateReleaseGate } from './actions/evaluateReleaseGate.js';
+export { grantZuhyoConsent } from './actions/grantZuhyoConsent.js';
 export { publishZuhyoDeck } from './actions/publishZuhyoDeck.js';
-export { qualifyHostBoundary } from './actions/qualifyHostBoundary.js';
-export { registerWasmPublication } from './actions/registerWasmPublication.js';
-export { updateAppviewRuntimePin } from './actions/updateAppviewRuntimePin.js';
+export { qemuQualifyWasmArtifact } from './actions/qemuQualifyWasmArtifact.js';

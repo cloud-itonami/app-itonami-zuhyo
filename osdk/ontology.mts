@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-zuhyo under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -94,10 +138,13 @@ export const objZuhyoDeck = defineObject({
     slideCount: int(),
     isPublished: bool(),
     lastModifiedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -107,20 +154,23 @@ export const objZuhyoSlideSurface = defineObject({
   apiName: "ZuhyoSlideSurface",
   displayName: "Zuhyo Slide Surface",
   pluralDisplayName: "Zuhyo Slide Surfaces",
-  description: "A single rendered slide surface within a Zuhyo deck, backed by a Wasm module.",
+  description: "A single slide surface rendered via the CLJS appview or Wasm runtime.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     surfaceIndex: int(),
-    wasmModulePath: str(),
     renderMode: str(),
     isInteractive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    contentDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -130,89 +180,75 @@ export const objZuhyoWasmArtifact = defineObject({
   apiName: "ZuhyoWasmArtifact",
   displayName: "Zuhyo Wasm Artifact",
   pluralDisplayName: "Zuhyo Wasm Artifacts",
-  description: "A compiled WebAssembly artifact produced by Amu selfhost for browser or Itonami OS execution.",
+  description: "A compiled WebAssembly module produced by Amu selfhost for browser or OS execution.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    artifactName: str(),
-    byteSize: int(),
+    artifactPath: str(),
     buildTimestamp: ts(),
-    targetPlatform: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sizeBytes: int(),
+    isQemuQualified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objZuhyoPublicationRecord = defineObject({
-  apiName: "ZuhyoPublicationRecord",
-  displayName: "Zuhyo Publication Record",
-  pluralDisplayName: "Zuhyo Publication Records",
-  description: "Provenance record tracking the publication of a Wasm artifact or deck.",
+export const objZuhyoReleaseGate = defineObject({
+  apiName: "ZuhyoReleaseGate",
+  displayName: "Zuhyo Release Gate",
+  pluralDisplayName: "Zuhyo Release Gates",
+  description: "A gate condition that must pass before a Zuhyo artifact can be released.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    publicationId: str(),
-    publishedAt: ts(),
-    isPublic: bool(),
-    didIdentifier: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    gateName: str(),
+    isPassed: bool(),
+    checkedAt: ts(),
+    failureCount: int(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objZuhyoAppviewComponent = defineObject({
-  apiName: "ZuhyoAppviewComponent",
-  displayName: "Zuhyo Appview Component",
-  pluralDisplayName: "Zuhyo Appview Components",
-  description: "A CLJS-based appview component serving as a placeholder or runtime surface for the Zuhyo dapp.",
+export const objZuhyoConsentRecord = defineObject({
+  apiName: "ZuhyoConsentRecord",
+  displayName: "Zuhyo Consent Record",
+  pluralDisplayName: "Zuhyo Consent Records",
+  description: "A consent record governing data access and execution permissions per the shared office dapps spec.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    componentName: str(),
-    runtimePinVersion: str(),
-    isPlaceholder: bool(),
-    bundleSizeKb: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objZuhyoHostBoundary = defineObject({
-  apiName: "ZuhyoHostBoundary",
-  displayName: "Zuhyo Host Boundary",
-  pluralDisplayName: "Zuhyo Host Boundarys",
-  description: "Definition of the app/host boundary governing state, migration, consent, and release gates per the shared office dapps design.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    boundaryName: str(),
-    consentRequired: bool(),
-    migrationVersion: int(),
-    releaseGateStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    consentScope: str(),
+    isGranted: bool(),
+    grantedAt: ts(),
+    expiresAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -223,97 +259,60 @@ export const linkDeckContainsSlideSurface = defineLink({
   one: {
     object: objZuhyoDeck,
     metadata: {
-      apiName: "slideSurfaces",
-      displayName: "slideSurfaces",
-      pluralDisplayName: "slideSurfaces",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objZuhyoSlideSurface,
-    metadata: {
       apiName: "parentDeck",
       displayName: "parentDeck",
       pluralDisplayName: "parentDeck",
       visibility: "NORMAL",
     },
   },
+  toMany: {
+    object: objZuhyoSlideSurface,
+    metadata: {
+      apiName: "slideSurfaces",
+      displayName: "slideSurfaces",
+      pluralDisplayName: "slideSurfaces",
+      visibility: "NORMAL",
+    },
+  },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkSlideSurfaceBackedByWasmArtifact = defineLink({
-  apiName: "slideSurfaceBackedByWasmArtifact",
+export const linkSlideSurfaceCompilesToWasm = defineLink({
+  apiName: "slideSurfaceCompilesToWasm",
   one: {
     object: objZuhyoSlideSurface,
     metadata: {
-      apiName: "backingArtifacts",
-      displayName: "backingArtifacts",
-      pluralDisplayName: "backingArtifacts",
+      apiName: "sourceSlideSurface",
+      displayName: "sourceSlideSurface",
+      pluralDisplayName: "sourceSlideSurface",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objZuhyoWasmArtifact,
     metadata: {
-      apiName: "supportedSurface",
-      displayName: "supportedSurface",
-      pluralDisplayName: "supportedSurface",
+      apiName: "compiledArtifacts",
+      displayName: "compiledArtifacts",
+      pluralDisplayName: "compiledArtifacts",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkWasmArtifactHasPublicationRecord = defineLink({
-  apiName: "wasmArtifactHasPublicationRecord",
+export const linkReleaseGateBlocksArtifact = defineLink({
+  apiName: "releaseGateBlocksArtifact",
   one: {
+    object: objZuhyoReleaseGate,
+    metadata: {
+      apiName: "blockingGate",
+      displayName: "blockingGate",
+      pluralDisplayName: "blockingGate",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
     object: objZuhyoWasmArtifact,
-    metadata: {
-      apiName: "publicationRecords",
-      displayName: "publicationRecords",
-      pluralDisplayName: "publicationRecords",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objZuhyoPublicationRecord,
-    metadata: {
-      apiName: "publishedArtifact",
-      displayName: "publishedArtifact",
-      pluralDisplayName: "publishedArtifact",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkAppviewComponentServesDeck = defineLink({
-  apiName: "appviewComponentServesDeck",
-  one: {
-    object: objZuhyoAppviewComponent,
-    metadata: {
-      apiName: "servedDecks",
-      displayName: "servedDecks",
-      pluralDisplayName: "servedDecks",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objZuhyoDeck,
-    metadata: {
-      apiName: "servingComponent",
-      displayName: "servingComponent",
-      pluralDisplayName: "servingComponent",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkHostBoundaryGatesWasmArtifact = defineLink({
-  apiName: "hostBoundaryGatesWasmArtifact",
-  one: {
-    object: objZuhyoHostBoundary,
     metadata: {
       apiName: "gatedArtifacts",
       displayName: "gatedArtifacts",
@@ -321,23 +320,106 @@ export const linkHostBoundaryGatesWasmArtifact = defineLink({
       visibility: "NORMAL",
     },
   },
-  toMany: {
-    object: objZuhyoWasmArtifact,
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkConsentRecordAuthorizesDeck = defineLink({
+  apiName: "consentRecordAuthorizesDeck",
+  one: {
+    object: objZuhyoConsentRecord,
     metadata: {
-      apiName: "gatingBoundary",
-      displayName: "gatingBoundary",
-      pluralDisplayName: "gatingBoundary",
+      apiName: "authorizingConsent",
+      displayName: "authorizingConsent",
+      pluralDisplayName: "authorizingConsent",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objZuhyoDeck,
+    metadata: {
+      apiName: "authorizedDecks",
+      displayName: "authorizedDecks",
+      pluralDisplayName: "authorizedDecks",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkReleaseGateRequiresConsent = defineLink({
+  apiName: "releaseGateRequiresConsent",
+  one: {
+    object: objZuhyoReleaseGate,
+    metadata: {
+      apiName: "requiredConsent",
+      displayName: "requiredConsent",
+      pluralDisplayName: "requiredConsent",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objZuhyoConsentRecord,
+    metadata: {
+      apiName: "gatingConsents",
+      displayName: "gatingConsents",
+      pluralDisplayName: "gatingConsents",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiZuhyoToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiZuhyoGovernedRecords",
+      displayName: "itonamiZuhyoGovernedRecords",
+      pluralDisplayName: "itonamiZuhyoGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objZuhyoDeck,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiZuhyoToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiZuhyoDomainItems",
+      displayName: "itonamiZuhyoDomainItems",
+      pluralDisplayName: "itonamiZuhyoDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objZuhyoDeck,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionPublishZuhyoDeck = defineCreateObjectAction({
   objectType: objZuhyoDeck,
   apiName: "publish-zuhyo-deck",
   displayName: "Publish Zuhyo Deck",
-  description: "Marks a Zuhyo deck as published and triggers publication record creation.",
+  description: "Marks a deck as published after all release gates have passed.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -355,14 +437,14 @@ export const actionPublishZuhyoDeck = defineCreateObjectAction({
 export const actionCompileSlideSurfaceWasm = defineCreateObjectAction({
   objectType: objZuhyoSlideSurface,
   apiName: "compile-slide-surface-wasm",
-  displayName: "Compile Slide Surface Wasm",
-  description: "Invokes Amu selfhost to compile a slide surface into a Wasm artifact.",
+  displayName: "Compile Slide Surface to Wasm",
+  description: "Triggers Amu selfhost compilation of a slide surface into a Wasm artifact.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     surfaceIndex: reqInt(),
-    wasmModulePath: reqStr(),
     renderMode: reqStr(),
+    isInteractive: reqBool(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -371,55 +453,55 @@ export const actionCompileSlideSurfaceWasm = defineCreateObjectAction({
   },
 });
 
-export const actionRegisterWasmPublication = defineCreateObjectAction({
+export const actionEvaluateReleaseGate = defineCreateObjectAction({
+  objectType: objZuhyoReleaseGate,
+  apiName: "evaluate-release-gate",
+  displayName: "Evaluate Release Gate",
+  description: "Re-evaluates a release gate condition and updates pass/fail status.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    gateName: reqStr(),
+    isPassed: reqBool(),
+    checkedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionGrantZuhyoConsent = defineCreateObjectAction({
+  objectType: objZuhyoConsentRecord,
+  apiName: "grant-zuhyo-consent",
+  displayName: "Grant Zuhyo Consent",
+  description: "Records a new consent grant for a specified scope.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    consentScope: reqStr(),
+    isGranted: reqBool(),
+    grantedAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionQemuQualifyWasmArtifact = defineCreateObjectAction({
   objectType: objZuhyoWasmArtifact,
-  apiName: "register-wasm-publication",
-  displayName: "Register Wasm Publication",
-  description: "Creates a publication record with provenance for a compiled Wasm artifact.",
+  apiName: "qemu-qualify-wasm-artifact",
+  displayName: "QEMU Qualify Wasm Artifact",
+  description: "Runs QEMU host qualification against a compiled Wasm artifact.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    artifactName: reqStr(),
-    byteSize: reqInt(),
+    artifactPath: reqStr(),
     buildTimestamp: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionQualifyHostBoundary = defineCreateObjectAction({
-  objectType: objZuhyoHostBoundary,
-  apiName: "qualify-host-boundary",
-  displayName: "Qualify Host Boundary",
-  description: "Runs QEMU qualification checks against a host boundary definition.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    boundaryName: reqStr(),
-    consentRequired: reqBool(),
-    migrationVersion: reqInt(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionUpdateAppviewRuntimePin = defineCreateObjectAction({
-  objectType: objZuhyoAppviewComponent,
-  apiName: "update-appview-runtime-pin",
-  displayName: "Update Appview Runtime Pin",
-  description: "Updates the actor-runtime pin version for an appview component.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    componentName: reqStr(),
-    runtimePinVersion: reqStr(),
-    isPlaceholder: reqBool(),
+    sizeBytes: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

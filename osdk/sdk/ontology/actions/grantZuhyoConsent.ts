@@ -8,17 +8,17 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace updateAppviewRuntimePin {
+export namespace grantZuhyoConsent {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    bundleSizeKb: {
-      displayName: 'BundleSizeKb';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
     };
-    componentName: {
-      displayName: 'ComponentName';
+    consentScope: {
+      displayName: 'ConsentScope';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -47,22 +47,40 @@ export namespace updateAppviewRuntimePin {
       nullable: false;
       type: 'string';
     };
+    expiresAt: {
+      displayName: 'ExpiresAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isPlaceholder: {
-      displayName: 'IsPlaceholder';
+    grantedAt: {
+      displayName: 'GrantedAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
+    isGranted: {
+      displayName: 'IsGranted';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    runtimePinVersion: {
-      displayName: 'RuntimePinVersion';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,12 +98,12 @@ export namespace updateAppviewRuntimePin {
   };
 
   /**
-   * Updates the actor-runtime pin version for an appview component.
+   * Records a new consent grant for a specified scope.
    */
   export interface Params {
-    readonly bundleSizeKb?: ActionParam.PrimitiveType<'double'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly componentName: ActionParam.PrimitiveType<'string'>;
+    readonly consentScope: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +113,17 @@ export namespace updateAppviewRuntimePin {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly expiresAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isPlaceholder: ActionParam.PrimitiveType<'boolean'>;
+    readonly grantedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly runtimePinVersion: ActionParam.PrimitiveType<'string'>;
+    readonly isGranted: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,67 +133,70 @@ export namespace updateAppviewRuntimePin {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Updates the actor-runtime pin version for an appview component.
+     * Records a new consent grant for a specified scope.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: updateAppviewRuntimePin.Params,
+      args: grantZuhyoConsent.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<updateAppviewRuntimePin.Params>,
+      args: ReadonlyArray<grantZuhyoConsent.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Updates the actor-runtime pin version for an appview component.
+ * Records a new consent grant for a specified scope.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} [bundleSizeKb]
- * @param {ActionParam.PrimitiveType<"string">} componentName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} consentScope
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"timestamp">} [expiresAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isPlaceholder
- * @param {ActionParam.PrimitiveType<"string">} runtimePinVersion
+ * @param {ActionParam.PrimitiveType<"timestamp">} grantedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} isGranted
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface updateAppviewRuntimePin extends ActionDefinition<updateAppviewRuntimePin.Signatures> {
+export interface grantZuhyoConsent extends ActionDefinition<grantZuhyoConsent.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'updateAppviewRuntimePin';
-    description: 'Updates the actor-runtime pin version for an appview component.';
-    displayName: 'Update Appview Runtime Pin';
+    apiName: 'grantZuhyoConsent';
+    description: 'Records a new consent grant for a specified scope.';
+    displayName: 'Grant Zuhyo Consent';
     modifiedEntities: {
-      ZuhyoAppviewComponent: {
+      ZuhyoConsentRecord: {
         created: true;
         modified: false;
       };
     };
-    parameters: updateAppviewRuntimePin.ParamsDefinition;
-    rid: 'ri.action.update-appview-runtime-pin';
+    parameters: grantZuhyoConsent.ParamsDefinition;
+    rid: 'ri.action.grant-zuhyo-consent';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'update-appview-runtime-pin';
+    unsanitizedApiName: 'grant-zuhyo-consent';
 
-    signatures: updateAppviewRuntimePin.Signatures;
+    signatures: grantZuhyoConsent.Signatures;
   };
-  apiName: 'updateAppviewRuntimePin';
+  apiName: 'grantZuhyoConsent';
   type: 'action';
-  unsanitizedApiName: 'update-appview-runtime-pin';
+  unsanitizedApiName: 'grant-zuhyo-consent';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const updateAppviewRuntimePin: updateAppviewRuntimePin = {
-  apiName: 'updateAppviewRuntimePin',
+export const grantZuhyoConsent: grantZuhyoConsent = {
+  apiName: 'grantZuhyoConsent',
   type: 'action',
-  unsanitizedApiName: 'update-appview-runtime-pin',
+  unsanitizedApiName: 'grant-zuhyo-consent',
   osdkMetadata: $osdkMetadata,
 };

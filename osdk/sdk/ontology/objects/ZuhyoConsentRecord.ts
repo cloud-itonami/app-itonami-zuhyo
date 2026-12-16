@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ZuhyoDeck } from './ZuhyoDeck.js';
+import type { ZuhyoReleaseGate } from './ZuhyoReleaseGate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,37 +16,41 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ZuhyoAppviewComponent {
+export namespace ZuhyoConsentRecord {
   export type PropertyKeys =
-    | 'bundleSizeKb'
-    | 'componentName'
+    | 'canonicalTargetId'
+    | 'consentScope'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'expiresAt'
     | 'governanceStatus'
-    | 'isPlaceholder'
-    | 'runtimePinVersion'
+    | 'grantedAt'
+    | 'isGranted'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly servedDecks: ZuhyoDeck.ObjectSet;
+    readonly authorizingConsent: ZuhyoDeck.ObjectSet;
+    readonly gatingConsents: $SingleLinkAccessor<ZuhyoReleaseGate>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BundleSizeKb'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly bundleSizeKb: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComponentName'
+     *   display name: 'ConsentScope'
      */
-    readonly componentName: $PropType['string'] | undefined;
+    readonly consentScope: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +78,39 @@ export namespace ZuhyoAppviewComponent {
     /**
      *   property status: active
      *
+     *   display name: 'ExpiresAt'
+     */
+    readonly expiresAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPlaceholder'
+     *   display name: 'GrantedAt'
      */
-    readonly isPlaceholder: $PropType['boolean'] | undefined;
+    readonly grantedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuntimePinVersion'
+     *   display name: 'IsGranted'
      */
-    readonly runtimePinVersion: $PropType['string'] | undefined;
+    readonly isGranted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +126,35 @@ export namespace ZuhyoAppviewComponent {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ZuhyoAppviewComponent, ZuhyoAppviewComponent.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<ZuhyoConsentRecord, ZuhyoConsentRecord.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ZuhyoAppviewComponent.Props = keyof ZuhyoAppviewComponent.Props,
-  > = $Osdk.Instance<ZuhyoAppviewComponent, OPTIONS, K>;
+    K extends keyof ZuhyoConsentRecord.Props = keyof ZuhyoConsentRecord.Props,
+  > = $Osdk.Instance<ZuhyoConsentRecord, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ZuhyoAppviewComponent.Props = keyof ZuhyoAppviewComponent.Props,
+    K extends keyof ZuhyoConsentRecord.Props = keyof ZuhyoConsentRecord.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ZuhyoAppviewComponent extends $ObjectTypeDefinition {
+export interface ZuhyoConsentRecord extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ZuhyoAppviewComponent';
+  apiName: 'ZuhyoConsentRecord';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ZuhyoAppviewComponent.ObjectSet;
-    props: ZuhyoAppviewComponent.Props;
-    linksType: ZuhyoAppviewComponent.Links;
-    strictProps: ZuhyoAppviewComponent.StrictProps;
+    objectSet: ZuhyoConsentRecord.ObjectSet;
+    props: ZuhyoConsentRecord.Props;
+    linksType: ZuhyoConsentRecord.Links;
+    strictProps: ZuhyoConsentRecord.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'ZuhyoAppviewComponent';
-    description: 'A CLJS-based appview component serving as a placeholder or runtime surface for the Zuhyo dapp.';
-    displayName: 'Zuhyo Appview Component';
+    apiName: 'ZuhyoConsentRecord';
+    description: 'A consent record governing data access and execution permissions per the shared office dapps spec.';
+    displayName: 'Zuhyo Consent Record';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,13 +162,14 @@ export interface ZuhyoAppviewComponent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      servedDecks: $ObjectMetadata.Link<ZuhyoDeck, true>;
+      authorizingConsent: $ObjectMetadata.Link<ZuhyoDeck, true>;
+      gatingConsents: $ObjectMetadata.Link<ZuhyoReleaseGate, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +178,15 @@ export interface ZuhyoAppviewComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BundleSizeKb'
+       *   display name: 'CanonicalTargetId'
        */
-      bundleSizeKb: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComponentName'
+       *   display name: 'ConsentScope'
        */
-      componentName: $PropertyDef<'string', 'nullable', 'single'>;
+      consentScope: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +214,39 @@ export interface ZuhyoAppviewComponent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExpiresAt'
+       */
+      expiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPlaceholder'
+       *   display name: 'GrantedAt'
        */
-      isPlaceholder: $PropertyDef<'boolean', 'nullable', 'single'>;
+      grantedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuntimePinVersion'
+       *   display name: 'IsGranted'
        */
-      runtimePinVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      isGranted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,7 +260,7 @@ export interface ZuhyoAppviewComponent extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ZuhyoAppviewComponent';
+    rid: 'ri.ZuhyoConsentRecord';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -226,13 +268,13 @@ export interface ZuhyoAppviewComponent extends $ObjectTypeDefinition {
   };
 }
 
-export const ZuhyoAppviewComponent = {
+export const ZuhyoConsentRecord = {
   type: 'object',
-  apiName: 'ZuhyoAppviewComponent',
+  apiName: 'ZuhyoConsentRecord',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ZuhyoAppviewComponent',
+    rid: 'ri.ZuhyoConsentRecord',
   },
-} satisfies ZuhyoAppviewComponent & { internalDoNotUseMetadata: { rid: string } } as ZuhyoAppviewComponent;
+} satisfies ZuhyoConsentRecord & { internalDoNotUseMetadata: { rid: string } } as ZuhyoConsentRecord;

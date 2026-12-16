@@ -2,8 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ZuhyoSlideSurface } from './ZuhyoSlideSurface.js';
-import type { ZuhyoPublicationRecord } from './ZuhyoPublicationRecord.js';
-import type { ZuhyoHostBoundary } from './ZuhyoHostBoundary.js';
+import type { ZuhyoReleaseGate } from './ZuhyoReleaseGate.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,31 +18,33 @@ import type {
 
 export namespace ZuhyoWasmArtifact {
   export type PropertyKeys =
-    | 'artifactName'
+    | 'artifactPath'
     | 'buildTimestamp'
-    | 'byteSize'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'targetPlatform'
+    | 'isQemuQualified'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'sizeBytes'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly gatingBoundary: $SingleLinkAccessor<ZuhyoHostBoundary>;
-    readonly publicationRecords: ZuhyoPublicationRecord.ObjectSet;
-    readonly supportedSurface: $SingleLinkAccessor<ZuhyoSlideSurface>;
+    readonly compiledArtifacts: $SingleLinkAccessor<ZuhyoSlideSurface>;
+    readonly gatedArtifacts: $SingleLinkAccessor<ZuhyoReleaseGate>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactName'
+     *   display name: 'ArtifactPath'
      */
-    readonly artifactName: $PropType['string'] | undefined;
+    readonly artifactPath: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,9 +54,9 @@ export namespace ZuhyoWasmArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'ByteSize'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly byteSize: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -89,9 +90,27 @@ export namespace ZuhyoWasmArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'TargetPlatform'
+     *   display name: 'IsQemuQualified'
      */
-    readonly targetPlatform: $PropType['string'] | undefined;
+    readonly isQemuQualified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SizeBytes'
+     */
+    readonly sizeBytes: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +153,7 @@ export interface ZuhyoWasmArtifact extends $ObjectTypeDefinition {
     strictProps: ZuhyoWasmArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ZuhyoWasmArtifact';
-    description: 'A compiled WebAssembly artifact produced by Amu selfhost for browser or Itonami OS execution.';
+    description: 'A compiled WebAssembly module produced by Amu selfhost for browser or OS execution.';
     displayName: 'Zuhyo Wasm Artifact';
     icon: {
       type: 'blueprint';
@@ -143,15 +162,14 @@ export interface ZuhyoWasmArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      gatingBoundary: $ObjectMetadata.Link<ZuhyoHostBoundary, false>;
-      publicationRecords: $ObjectMetadata.Link<ZuhyoPublicationRecord, true>;
-      supportedSurface: $ObjectMetadata.Link<ZuhyoSlideSurface, false>;
+      compiledArtifacts: $ObjectMetadata.Link<ZuhyoSlideSurface, false>;
+      gatedArtifacts: $ObjectMetadata.Link<ZuhyoReleaseGate, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,9 +178,9 @@ export interface ZuhyoWasmArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactName'
+       *   display name: 'ArtifactPath'
        */
-      artifactName: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactPath: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -172,9 +190,9 @@ export interface ZuhyoWasmArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ByteSize'
+       *   display name: 'CanonicalTargetId'
        */
-      byteSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -208,9 +226,27 @@ export interface ZuhyoWasmArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TargetPlatform'
+       *   display name: 'IsQemuQualified'
        */
-      targetPlatform: $PropertyDef<'string', 'nullable', 'single'>;
+      isQemuQualified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SizeBytes'
+       */
+      sizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
