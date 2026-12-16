@@ -7,7 +7,7 @@
 
 app-slides は appview の面（slides-mcp-component、svelte→clj port 済み）。
 現状は自己宣言（`slides.state/app-info`）+ UI シェル。判定コアは
-「面が宣言するメタデータの整合」—— **app-contacts と同じ面宣言判定の
+「面が宣言するメタデータの整合」—— **app-renrakusaki と同じ面宣言判定の
 共通展開**（JUN-128 の展開候補を実行）。
 
 ## このスライス: 面宣言の整合判定コア
@@ -24,7 +24,7 @@ parity → 6 assertions / 0 failures。
 ## 実測メモ（境界の正直な記録）
 
 - parity は **fixture 形** —— `slides.state` は reagent 依存で kbb ロード不可。
-  app-info の値（field for field）をオラクルとして使う（app-contacts と同方針）。
+  app-info の値（field for field）をオラクルとして使う（app-renrakusaki と同方針）。
 - 面宣言の値は Svelte scaffold からの忠実な port。
 
 ## 未実装境界
