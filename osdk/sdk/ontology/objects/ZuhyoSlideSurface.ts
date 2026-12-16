@@ -18,24 +18,39 @@ import type {
 
 export namespace ZuhyoSlideSurface {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'contentDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isInteractive'
+    | 'ontologyVerificationState'
     | 'renderMode'
+    | 'repositoryAnchorId'
     | 'surfaceIndex'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'wasmModulePath';
+    | 'validationDigest';
 
   export interface Links {
-    readonly backingArtifacts: ZuhyoWasmArtifact.ObjectSet;
-    readonly parentDeck: $SingleLinkAccessor<ZuhyoDeck>;
+    readonly slideSurfaces: $SingleLinkAccessor<ZuhyoDeck>;
+    readonly sourceSlideSurface: ZuhyoWasmArtifact.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ContentDigest'
+     */
+    readonly contentDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,9 +90,21 @@ export namespace ZuhyoSlideSurface {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'RenderMode'
      */
     readonly renderMode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -96,12 +123,6 @@ export namespace ZuhyoSlideSurface {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WasmModulePath'
-     */
-    readonly wasmModulePath: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +153,7 @@ export interface ZuhyoSlideSurface extends $ObjectTypeDefinition {
     strictProps: ZuhyoSlideSurface.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ZuhyoSlideSurface';
-    description: 'A single rendered slide surface within a Zuhyo deck, backed by a Wasm module.';
+    description: 'A single slide surface rendered via the CLJS appview or Wasm runtime.';
     displayName: 'Zuhyo Slide Surface';
     icon: {
       type: 'blueprint';
@@ -141,19 +162,31 @@ export interface ZuhyoSlideSurface extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      backingArtifacts: $ObjectMetadata.Link<ZuhyoWasmArtifact, true>;
-      parentDeck: $ObjectMetadata.Link<ZuhyoDeck, false>;
+      slideSurfaces: $ObjectMetadata.Link<ZuhyoDeck, false>;
+      sourceSlideSurface: $ObjectMetadata.Link<ZuhyoWasmArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ContentDigest'
+       */
+      contentDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,9 +226,21 @@ export interface ZuhyoSlideSurface extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'RenderMode'
        */
       renderMode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,12 +259,6 @@ export interface ZuhyoSlideSurface extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WasmModulePath'
-       */
-      wasmModulePath: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.ZuhyoSlideSurface';
     status: 'ACTIVE';

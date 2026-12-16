@@ -8,11 +8,11 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerWasmPublication {
+export namespace qemuQualifyWasmArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactName: {
-      displayName: 'ArtifactName';
+    artifactPath: {
+      displayName: 'ArtifactPath';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -23,11 +23,11 @@ export namespace registerWasmPublication {
       nullable: false;
       type: 'timestamp';
     };
-    byteSize: {
-      displayName: 'ByteSize';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,11 +59,29 @@ export namespace registerWasmPublication {
       nullable: false;
       type: 'string';
     };
-    targetPlatform: {
-      displayName: 'TargetPlatform';
+    isQemuQualified: {
+      displayName: 'IsQemuQualified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sizeBytes: {
+      displayName: 'SizeBytes';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,14 +98,14 @@ export namespace registerWasmPublication {
   };
 
   /**
-   * Creates a publication record with provenance for a compiled Wasm artifact.
+   * Runs QEMU host qualification against a compiled Wasm artifact.
    */
   export interface Params {
-    readonly artifactName: ActionParam.PrimitiveType<'string'>;
+    readonly artifactPath: ActionParam.PrimitiveType<'string'>;
 
     readonly buildTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly byteSize: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,7 +117,13 @@ export namespace registerWasmPublication {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly targetPlatform?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isQemuQualified?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sizeBytes: ActionParam.PrimitiveType<'integer'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,67 +133,70 @@ export namespace registerWasmPublication {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a publication record with provenance for a compiled Wasm artifact.
+     * Runs QEMU host qualification against a compiled Wasm artifact.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerWasmPublication.Params,
+      args: qemuQualifyWasmArtifact.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerWasmPublication.Params>,
+      args: ReadonlyArray<qemuQualifyWasmArtifact.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Creates a publication record with provenance for a compiled Wasm artifact.
+ * Runs QEMU host qualification against a compiled Wasm artifact.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactName
+ * @param {ActionParam.PrimitiveType<"string">} artifactPath
  * @param {ActionParam.PrimitiveType<"timestamp">} buildTimestamp
- * @param {ActionParam.PrimitiveType<"integer">} byteSize
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [targetPlatform]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isQemuQualified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"integer">} sizeBytes
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface registerWasmPublication extends ActionDefinition<registerWasmPublication.Signatures> {
+export interface qemuQualifyWasmArtifact extends ActionDefinition<qemuQualifyWasmArtifact.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerWasmPublication';
-    description: 'Creates a publication record with provenance for a compiled Wasm artifact.';
-    displayName: 'Register Wasm Publication';
+    apiName: 'qemuQualifyWasmArtifact';
+    description: 'Runs QEMU host qualification against a compiled Wasm artifact.';
+    displayName: 'QEMU Qualify Wasm Artifact';
     modifiedEntities: {
       ZuhyoWasmArtifact: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerWasmPublication.ParamsDefinition;
-    rid: 'ri.action.register-wasm-publication';
+    parameters: qemuQualifyWasmArtifact.ParamsDefinition;
+    rid: 'ri.action.qemu-qualify-wasm-artifact';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-wasm-publication';
+    unsanitizedApiName: 'qemu-qualify-wasm-artifact';
 
-    signatures: registerWasmPublication.Signatures;
+    signatures: qemuQualifyWasmArtifact.Signatures;
   };
-  apiName: 'registerWasmPublication';
+  apiName: 'qemuQualifyWasmArtifact';
   type: 'action';
-  unsanitizedApiName: 'register-wasm-publication';
+  unsanitizedApiName: 'qemu-qualify-wasm-artifact';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerWasmPublication: registerWasmPublication = {
-  apiName: 'registerWasmPublication',
+export const qemuQualifyWasmArtifact: qemuQualifyWasmArtifact = {
+  apiName: 'qemuQualifyWasmArtifact',
   type: 'action',
-  unsanitizedApiName: 'register-wasm-publication',
+  unsanitizedApiName: 'qemu-qualify-wasm-artifact',
   osdkMetadata: $osdkMetadata,
 };

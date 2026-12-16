@@ -1,9 +1,9 @@
 export {
   compileSlideSurfaceWasm,
+  evaluateReleaseGate,
+  grantZuhyoConsent,
   publishZuhyoDeck,
-  qualifyHostBoundary,
-  registerWasmPublication,
-  updateAppviewRuntimePin,
+  qemuQualifyWasmArtifact,
 } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
@@ -11,10 +11,11 @@ export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  ZuhyoAppviewComponent,
+  RepositoryAnchor,
+  SekaiShushuDomain,
+  ZuhyoConsentRecord,
   ZuhyoDeck,
-  ZuhyoHostBoundary,
-  ZuhyoPublicationRecord,
+  ZuhyoReleaseGate,
   ZuhyoSlideSurface,
   ZuhyoWasmArtifact,
 } from './ontology/objects.js';

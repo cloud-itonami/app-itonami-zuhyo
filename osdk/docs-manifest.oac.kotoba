@@ -1,0 +1,48 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-zuhyo
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.itonamizuhyo.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-zuhyo")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 6)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 910)
+    (:md/sha256 "c6cd0178e0d4bd6e110e3bc012ffa1a18a0b9d5b4d48a7c4e16315ba52eef05f"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "android/README.md")
+    (:md/role :readme)
+    (:md/bytes 1161)
+    (:md/sha256 "824c3bdf4fca5a6da762206cddc2e469851f104c6cac9fb47d1439abd0759bcd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "appview/README.md")
+    (:md/role :readme)
+    (:md/bytes 2774)
+    (:md/sha256 "6321fbd672f070ee34c77b53bb07943811c28ee549fd0cf5301075d53fb85b08"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "appview/slides-mcp-component/cljs/README.md")
+    (:md/role :readme)
+    (:md/bytes 642)
+    (:md/sha256 "56d29025cc5b52ab70dfb3a3903a215640ea7b833e9f9b36fb113e3f6aeb0146"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/evidence/browser-candidate-20261102.md")
+    (:md/role :doc)
+    (:md/bytes 4695)
+    (:md/sha256 "cd2b42e7143c81098ac5d96e3d8cdfcf6eb184371a7da4579a2d22226c1a0fb2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "docs/slides-surface-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 1969)
+    (:md/sha256 "ace1a357ac336eec267ca72aa21cc0879a9bc3ae525d5b9d8e84d20ef6568672"))
+
+)

@@ -6,111 +6,122 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-zuhyo")
   (:iri-base "https://itonami.cloud/ns/itonami-zuhyo#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :itonami-zuhyo/ZuhyoDeck
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-zuhyo/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-zuhyo/entityId)
     (:required [:itonami-zuhyo/entityId :itonami-zuhyo/deckTitle :itonami-zuhyo/slideCount :itonami-zuhyo/isPublished :itonami-zuhyo/lastModifiedAt])
-    (:invariant "A deck must transition through draft -> compiled -> published; no backward transition without explicit retraction.")
-    (:meaning "Governs the lifecycle states of a Zuhyo deck from draft through publication."))
+    (:invariant "A deck cannot transition to published unless all associated release gates report isPassed=true.")
+    (:meaning "governs the state transitions of a Zuhyo deck from draft to published"))
 
   (class :itonami-zuhyo/ZuhyoSlideSurface
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-zuhyo/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-zuhyo/entityId)
-    (:required [:itonami-zuhyo/entityId :itonami-zuhyo/surfaceIndex :itonami-zuhyo/wasmModulePath :itonami-zuhyo/renderMode :itonami-zuhyo/isInteractive])
-    (:invariant "Every WasmArtifact must have at least one PublicationRecord with a valid didIdentifier before release gate opens.")
-    (:meaning "Ensures every Wasm artifact carries verifiable build and publication provenance."))
+    (:required [:itonami-zuhyo/entityId :itonami-zuhyo/surfaceIndex :itonami-zuhyo/renderMode :itonami-zuhyo/isInteractive :itonami-zuhyo/contentDigest])
+    (:invariant "Every Wasm artifact must have a buildTimestamp and isQemuQualified status before entering the release pipeline.")
+    (:meaning "tracks the build lineage and qualification status of Wasm artifacts"))
 
   (class :itonami-zuhyo/ZuhyoWasmArtifact
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-zuhyo/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-zuhyo/entityId)
-    (:required [:itonami-zuhyo/entityId :itonami-zuhyo/artifactName :itonami-zuhyo/byteSize :itonami-zuhyo/buildTimestamp :itonami-zuhyo/targetPlatform])
-    (:invariant "No artifact may cross a host boundary where consentRequired is true without an explicit user consent record.")
-    (:meaning "Enforces consent and migration gates at app/host boundaries per the shared office dapps design."))
+    (:required [:itonami-zuhyo/entityId :itonami-zuhyo/artifactPath :itonami-zuhyo/buildTimestamp :itonami-zuhyo/sizeBytes :itonami-zuhyo/isQemuQualified])
+    (:invariant "No deck may be authorized for OS-host execution without a valid, non-expired consent record with scope 'os-host'.")
+    (:meaning "enforces the consent boundary between browser execution and Itonami OS host access"))
 
-  (class :itonami-zuhyo/ZuhyoPublicationRecord
+  (class :itonami-zuhyo/ZuhyoReleaseGate
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-zuhyo/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-zuhyo/entityId)
-    (:required [:itonami-zuhyo/entityId :itonami-zuhyo/publicationId :itonami-zuhyo/publishedAt :itonami-zuhyo/isPublic :itonami-zuhyo/didIdentifier])
-    (:invariant "Each SlideSurface must reference exactly one WasmArtifact whose targetPlatform matches the surface's renderMode.")
-    (:meaning "Defines the rendering contract between slide surfaces and their backing Wasm modules."))
+    (:required [:itonami-zuhyo/entityId :itonami-zuhyo/gateName :itonami-zuhyo/isPassed :itonami-zuhyo/checkedAt :itonami-zuhyo/failureCount])
+    (:invariant "A slide surface's contentDigest must match the digest recorded in its compiled Wasm artifact's provenance.")
+    (:meaning "ensures slide surface content integrity via digest comparison"))
 
-  (class :itonami-zuhyo/ZuhyoAppviewComponent
+  (class :itonami-zuhyo/ZuhyoConsentRecord
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-zuhyo/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-zuhyo/entityId)
-    (:required [:itonami-zuhyo/entityId :itonami-zuhyo/componentName :itonami-zuhyo/runtimePinVersion :itonami-zuhyo/isPlaceholder :itonami-zuhyo/bundleSizeKb])
+    (:required [:itonami-zuhyo/entityId :itonami-zuhyo/consentScope :itonami-zuhyo/isGranted :itonami-zuhyo/grantedAt :itonami-zuhyo/expiresAt])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A CLJS-based appview component serving as a placeholder or runtime surface for the Zuhyo dapp."))
-
-  (class :itonami-zuhyo/ZuhyoHostBoundary
-    (:extends [:kotoba/Resource])
-    (:implements [:itonami-zuhyo/DomainGovernedArtifact])
-    (:primary-key :itonami-zuhyo/entityId)
-    (:required [:itonami-zuhyo/entityId :itonami-zuhyo/boundaryName :itonami-zuhyo/consentRequired :itonami-zuhyo/migrationVersion :itonami-zuhyo/releaseGateStatus])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "Definition of the app/host boundary governing state, migration, consent, and release gates per the shared office dapps design."))
+    (:meaning "A consent record governing data access and execution permissions per the shared office dapps spec."))
 
   (relation :itonami-zuhyo/deckContainsSlideSurface
     (:from :itonami-zuhyo/ZuhyoDeck)
     (:to :itonami-zuhyo/ZuhyoSlideSurface)
     (:foreign-key :itonami-zuhyo/entityId))
 
-  (relation :itonami-zuhyo/slideSurfaceBackedByWasmArtifact
+  (relation :itonami-zuhyo/slideSurfaceCompilesToWasm
     (:from :itonami-zuhyo/ZuhyoSlideSurface)
     (:to :itonami-zuhyo/ZuhyoWasmArtifact)
     (:foreign-key :itonami-zuhyo/entityId))
 
-  (relation :itonami-zuhyo/wasmArtifactHasPublicationRecord
-    (:from :itonami-zuhyo/ZuhyoWasmArtifact)
-    (:to :itonami-zuhyo/ZuhyoPublicationRecord)
+  (relation :itonami-zuhyo/releaseGateBlocksArtifact
+    (:from :itonami-zuhyo/ZuhyoReleaseGate)
+    (:to :itonami-zuhyo/ZuhyoWasmArtifact)
     (:foreign-key :itonami-zuhyo/entityId))
 
-  (relation :itonami-zuhyo/appviewComponentServesDeck
-    (:from :itonami-zuhyo/ZuhyoAppviewComponent)
+  (relation :itonami-zuhyo/consentRecordAuthorizesDeck
+    (:from :itonami-zuhyo/ZuhyoConsentRecord)
     (:to :itonami-zuhyo/ZuhyoDeck)
     (:foreign-key :itonami-zuhyo/entityId))
 
-  (relation :itonami-zuhyo/hostBoundaryGatesWasmArtifact
-    (:from :itonami-zuhyo/ZuhyoHostBoundary)
-    (:to :itonami-zuhyo/ZuhyoWasmArtifact)
+  (relation :itonami-zuhyo/releaseGateRequiresConsent
+    (:from :itonami-zuhyo/ZuhyoReleaseGate)
+    (:to :itonami-zuhyo/ZuhyoConsentRecord)
     (:foreign-key :itonami-zuhyo/entityId))
+
+  (cross-relation :itonami-zuhyo/itonamiZuhyoToRepositoryAnchor
+    (:from :itonami-zuhyo/ZuhyoDeck)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-zuhyo/repositoryAnchorId))
+
+  (cross-relation :itonami-zuhyo/itonamiZuhyoToCanonicalParent
+    (:from :itonami-zuhyo/ZuhyoDeck)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-zuhyo/canonicalTargetId))
 
   (action :itonami-zuhyo/publish-zuhyo-deck
     (:target :itonami-zuhyo/ZuhyoDeck)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a Zuhyo deck as published and triggers publication record creation."))
+    (:meaning "Marks a deck as published after all release gates have passed."))
 
   (action :itonami-zuhyo/compile-slide-surface-wasm
     (:target :itonami-zuhyo/ZuhyoSlideSurface)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Invokes Amu selfhost to compile a slide surface into a Wasm artifact."))
+    (:meaning "Triggers Amu selfhost compilation of a slide surface into a Wasm artifact."))
 
-  (action :itonami-zuhyo/register-wasm-publication
+  (action :itonami-zuhyo/evaluate-release-gate
+    (:target :itonami-zuhyo/ZuhyoReleaseGate)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-evaluates a release gate condition and updates pass/fail status."))
+
+  (action :itonami-zuhyo/grant-zuhyo-consent
+    (:target :itonami-zuhyo/ZuhyoConsentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a new consent grant for a specified scope."))
+
+  (action :itonami-zuhyo/qemu-qualify-wasm-artifact
     (:target :itonami-zuhyo/ZuhyoWasmArtifact)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a publication record with provenance for a compiled Wasm artifact."))
-
-  (action :itonami-zuhyo/qualify-host-boundary
-    (:target :itonami-zuhyo/ZuhyoHostBoundary)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Runs QEMU qualification checks against a host boundary definition."))
-
-  (action :itonami-zuhyo/update-appview-runtime-pin
-    (:target :itonami-zuhyo/ZuhyoAppviewComponent)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Updates the actor-runtime pin version for an appview component."))
+    (:meaning "Runs QEMU host qualification against a compiled Wasm artifact."))
 
 )

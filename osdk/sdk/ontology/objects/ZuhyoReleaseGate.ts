@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { ZuhyoWasmArtifact } from './ZuhyoWasmArtifact.js';
+import type { ZuhyoConsentRecord } from './ZuhyoConsentRecord.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,37 +16,47 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ZuhyoPublicationRecord {
+export namespace ZuhyoReleaseGate {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'checkedAt'
     | 'createdAt'
-    | 'didIdentifier'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'failureCount'
+    | 'gateName'
     | 'governanceStatus'
-    | 'isPublic'
-    | 'publicationId'
-    | 'publishedAt'
+    | 'isPassed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly publishedArtifact: $SingleLinkAccessor<ZuhyoWasmArtifact>;
+    readonly blockingGate: ZuhyoWasmArtifact.ObjectSet;
+    readonly requiredConsent: ZuhyoConsentRecord.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DidIdentifier'
+     *   display name: 'CheckedAt'
      */
-    readonly didIdentifier: $PropType['string'] | undefined;
+    readonly checkedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -67,27 +78,39 @@ export namespace ZuhyoPublicationRecord {
     /**
      *   property status: active
      *
+     *   display name: 'FailureCount'
+     */
+    readonly failureCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'GateName'
+     */
+    readonly gateName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsPublic'
+     *   display name: 'IsPassed'
      */
-    readonly isPublic: $PropType['boolean'] | undefined;
+    readonly isPassed: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly publicationId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublishedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly publishedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,35 +126,35 @@ export namespace ZuhyoPublicationRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ZuhyoPublicationRecord, ZuhyoPublicationRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<ZuhyoReleaseGate, ZuhyoReleaseGate.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ZuhyoPublicationRecord.Props = keyof ZuhyoPublicationRecord.Props,
-  > = $Osdk.Instance<ZuhyoPublicationRecord, OPTIONS, K>;
+    K extends keyof ZuhyoReleaseGate.Props = keyof ZuhyoReleaseGate.Props,
+  > = $Osdk.Instance<ZuhyoReleaseGate, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ZuhyoPublicationRecord.Props = keyof ZuhyoPublicationRecord.Props,
+    K extends keyof ZuhyoReleaseGate.Props = keyof ZuhyoReleaseGate.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ZuhyoPublicationRecord extends $ObjectTypeDefinition {
+export interface ZuhyoReleaseGate extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ZuhyoPublicationRecord';
+  apiName: 'ZuhyoReleaseGate';
   primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ZuhyoPublicationRecord.ObjectSet;
-    props: ZuhyoPublicationRecord.Props;
-    linksType: ZuhyoPublicationRecord.Links;
-    strictProps: ZuhyoPublicationRecord.StrictProps;
+    objectSet: ZuhyoReleaseGate.ObjectSet;
+    props: ZuhyoReleaseGate.Props;
+    linksType: ZuhyoReleaseGate.Links;
+    strictProps: ZuhyoReleaseGate.StrictProps;
     requiredProps: 'entityId';
-    apiName: 'ZuhyoPublicationRecord';
-    description: 'Provenance record tracking the publication of a Wasm artifact or deck.';
-    displayName: 'Zuhyo Publication Record';
+    apiName: 'ZuhyoReleaseGate';
+    description: 'A gate condition that must pass before a Zuhyo artifact can be released.';
+    displayName: 'Zuhyo Release Gate';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,13 +162,14 @@ export interface ZuhyoPublicationRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      publishedArtifact: $ObjectMetadata.Link<ZuhyoWasmArtifact, false>;
+      blockingGate: $ObjectMetadata.Link<ZuhyoWasmArtifact, true>;
+      requiredConsent: $ObjectMetadata.Link<ZuhyoConsentRecord, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +178,21 @@ export interface ZuhyoPublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DidIdentifier'
+       *   display name: 'CheckedAt'
        */
-      didIdentifier: $PropertyDef<'string', 'nullable', 'single'>;
+      checkedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,27 +214,39 @@ export interface ZuhyoPublicationRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'FailureCount'
+       */
+      failureCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'GateName'
+       */
+      gateName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsPublic'
+       *   display name: 'IsPassed'
        */
-      isPublic: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPassed: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationId'
+       *   display name: 'OntologyVerificationState'
        */
-      publicationId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublishedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,7 +260,7 @@ export interface ZuhyoPublicationRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ZuhyoPublicationRecord';
+    rid: 'ri.ZuhyoReleaseGate';
     status: 'ACTIVE';
     titleProperty: 'entityId';
     type: 'object';
@@ -226,13 +268,13 @@ export interface ZuhyoPublicationRecord extends $ObjectTypeDefinition {
   };
 }
 
-export const ZuhyoPublicationRecord = {
+export const ZuhyoReleaseGate = {
   type: 'object',
-  apiName: 'ZuhyoPublicationRecord',
+  apiName: 'ZuhyoReleaseGate',
   osdkMetadata: $osdkMetadata,
   primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ZuhyoPublicationRecord',
+    rid: 'ri.ZuhyoReleaseGate',
   },
-} satisfies ZuhyoPublicationRecord & { internalDoNotUseMetadata: { rid: string } } as ZuhyoPublicationRecord;
+} satisfies ZuhyoReleaseGate & { internalDoNotUseMetadata: { rid: string } } as ZuhyoReleaseGate;

@@ -2,8 +2,8 @@
   "actionTypes": {
     "compile-slide-surface-wasm": {
       "apiName": "compile-slide-surface-wasm",
-      "description": "Invokes Amu selfhost to compile a slide surface into a Wasm artifact.",
-      "displayName": "Compile Slide Surface Wasm",
+      "description": "Triggers Amu selfhost compilation of a slide surface into a Wasm artifact.",
+      "displayName": "Compile Slide Surface to Wasm",
       "operations": [
         {
           "objectTypeApiName": "ZuhyoSlideSurface",
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "contentDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ContentDigest",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -106,6 +124,15 @@
           },
           "description": "",
           "displayName": "IsInteractive",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -116,6 +143,15 @@
           "description": "",
           "displayName": "RenderMode",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "surfaceIndex": {
@@ -144,23 +180,384 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "wasmModulePath": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WasmModulePath",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.compile-slide-surface-wasm",
       "status": "ACTIVE"
     },
+    "evaluate-release-gate": {
+      "apiName": "evaluate-release-gate",
+      "description": "Re-evaluates a release gate condition and updates pass/fail status.",
+      "displayName": "Evaluate Release Gate",
+      "operations": [
+        {
+          "objectTypeApiName": "ZuhyoReleaseGate",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "checkedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CheckedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "failureCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "FailureCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "gateName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GateName",
+          "required": true,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isPassed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsPassed",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.evaluate-release-gate",
+      "status": "ACTIVE"
+    },
+    "grant-zuhyo-consent": {
+      "apiName": "grant-zuhyo-consent",
+      "description": "Records a new consent grant for a specified scope.",
+      "displayName": "Grant Zuhyo Consent",
+      "operations": [
+        {
+          "objectTypeApiName": "ZuhyoConsentRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "consentScope": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ConsentScope",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "expiresAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ExpiresAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "grantedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "GrantedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "isGranted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsGranted",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.grant-zuhyo-consent",
+      "status": "ACTIVE"
+    },
     "publish-zuhyo-deck": {
       "apiName": "publish-zuhyo-deck",
-      "description": "Marks a Zuhyo deck as published and triggers publication record creation.",
+      "description": "Marks a deck as published after all release gates have passed.",
       "displayName": "Publish Zuhyo Deck",
       "operations": [
         {
@@ -169,6 +566,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -285,6 +691,24 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "slideCount": {
           "dataType": {
             "type": "integer"
@@ -316,168 +740,10 @@
       "rid": "ri.action.publish-zuhyo-deck",
       "status": "ACTIVE"
     },
-    "qualify-host-boundary": {
-      "apiName": "qualify-host-boundary",
-      "description": "Runs QEMU qualification checks against a host boundary definition.",
-      "displayName": "Qualify Host Boundary",
-      "operations": [
-        {
-          "objectTypeApiName": "ZuhyoHostBoundary",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "boundaryName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "BoundaryName",
-          "required": true,
-          "typeClasses": []
-        },
-        "consentRequired": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "ConsentRequired",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "migrationVersion": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "MigrationVersion",
-          "required": true,
-          "typeClasses": []
-        },
-        "releaseGateStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReleaseGateStatus",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.qualify-host-boundary",
-      "status": "ACTIVE"
-    },
-    "register-wasm-publication": {
-      "apiName": "register-wasm-publication",
-      "description": "Creates a publication record with provenance for a compiled Wasm artifact.",
-      "displayName": "Register Wasm Publication",
+    "qemu-qualify-wasm-artifact": {
+      "apiName": "qemu-qualify-wasm-artifact",
+      "description": "Runs QEMU host qualification against a compiled Wasm artifact.",
+      "displayName": "QEMU Qualify Wasm Artifact",
       "operations": [
         {
           "objectTypeApiName": "ZuhyoWasmArtifact",
@@ -485,12 +751,12 @@
         }
       ],
       "parameters": {
-        "artifactName": {
+        "artifactPath": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactName",
+          "displayName": "ArtifactPath",
           "required": true,
           "typeClasses": []
         },
@@ -503,268 +769,137 @@
           "required": true,
           "typeClasses": []
         },
-        "byteSize": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isQemuQualified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsQemuQualified",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sizeBytes": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "ByteSize",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "targetPlatform": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "TargetPlatform",
-          "required": false,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.register-wasm-publication",
-      "status": "ACTIVE"
-    },
-    "update-appview-runtime-pin": {
-      "apiName": "update-appview-runtime-pin",
-      "description": "Updates the actor-runtime pin version for an appview component.",
-      "displayName": "Update Appview Runtime Pin",
-      "operations": [
-        {
-          "objectTypeApiName": "ZuhyoAppviewComponent",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "bundleSizeKb": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "BundleSizeKb",
-          "required": false,
-          "typeClasses": []
-        },
-        "componentName": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ComponentName",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isPlaceholder": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsPlaceholder",
-          "required": true,
-          "typeClasses": []
-        },
-        "runtimePinVersion": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RuntimePinVersion",
+          "displayName": "SizeBytes",
           "required": true,
           "typeClasses": []
         },
@@ -787,123 +922,115 @@
           "typeClasses": []
         }
       },
-      "rid": "ri.action.update-appview-runtime-pin",
+      "rid": "ri.action.qemu-qualify-wasm-artifact",
       "status": "ACTIVE"
     }
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-zuhyo under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
-    "ZuhyoAppviewComponent": {
+    "ZuhyoConsentRecord": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,20 +1039,29 @@
       },
       "linkTypes": [
         {
-          "apiName": "servedDecks",
+          "apiName": "authorizingConsent",
           "cardinality": "MANY",
-          "displayName": "servedDecks",
-          "linkTypeRid": "ri.ZuhyoAppviewComponent.appview-component-serves-deck.ZuhyoDeck",
+          "displayName": "authorizingConsent",
+          "linkTypeRid": "ri.ZuhyoConsentRecord.consent-record-authorizes-deck.ZuhyoDeck",
           "objectTypeApiName": "ZuhyoDeck",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "gatingConsents",
+          "cardinality": "ONE",
+          "displayName": "gatingConsents",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.ZuhyoReleaseGate.release-gate-requires-consent.ZuhyoConsentRecord",
+          "objectTypeApiName": "ZuhyoReleaseGate",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ZuhyoAppviewComponent",
+        "apiName": "ZuhyoConsentRecord",
         "datasources": [],
-        "description": "A CLJS-based appview component serving as a placeholder or runtime surface for the Zuhyo dapp.",
-        "displayName": "Zuhyo Appview Component",
+        "description": "A consent record governing data access and execution permissions per the shared office dapps spec.",
+        "displayName": "Zuhyo Consent Record",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -934,24 +1070,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "bundleSizeKb": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "BundleSizeKb",
-            "rid": "ri.ZuhyoAppviewComponent.bundleSizeKb",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ZuhyoConsentRecord.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "componentName": {
+          "consentScope": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ComponentName",
-            "rid": "ri.ZuhyoAppviewComponent.componentName",
+            "displayName": "ConsentScope",
+            "rid": "ri.ZuhyoConsentRecord.consentScope",
             "status": {
               "type": "active"
             },
@@ -963,7 +1099,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.ZuhyoAppviewComponent.createdAt",
+            "rid": "ri.ZuhyoConsentRecord.createdAt",
             "status": {
               "type": "active"
             },
@@ -975,7 +1111,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.ZuhyoAppviewComponent.egressPermitted",
+            "rid": "ri.ZuhyoConsentRecord.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -987,7 +1123,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.ZuhyoAppviewComponent.entityId",
+            "rid": "ri.ZuhyoConsentRecord.entityId",
             "status": {
               "type": "active"
             },
@@ -999,7 +1135,19 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.ZuhyoAppviewComponent.executionMode",
+            "rid": "ri.ZuhyoConsentRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "expiresAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ExpiresAt",
+            "rid": "ri.ZuhyoConsentRecord.expiresAt",
             "status": {
               "type": "active"
             },
@@ -1011,31 +1159,55 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.ZuhyoAppviewComponent.governanceStatus",
+            "rid": "ri.ZuhyoConsentRecord.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPlaceholder": {
+          "grantedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "GrantedAt",
+            "rid": "ri.ZuhyoConsentRecord.grantedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isGranted": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPlaceholder",
-            "rid": "ri.ZuhyoAppviewComponent.isPlaceholder",
+            "displayName": "IsGranted",
+            "rid": "ri.ZuhyoConsentRecord.isGranted",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "runtimePinVersion": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RuntimePinVersion",
-            "rid": "ri.ZuhyoAppviewComponent.runtimePinVersion",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ZuhyoConsentRecord.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ZuhyoConsentRecord.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1047,7 +1219,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.ZuhyoAppviewComponent.updatedAt",
+            "rid": "ri.ZuhyoConsentRecord.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1059,7 +1231,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.ZuhyoAppviewComponent.validationDigest",
+            "rid": "ri.ZuhyoConsentRecord.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1067,7 +1239,7 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ZuhyoAppviewComponent",
+        "rid": "ri.ZuhyoConsentRecord",
         "status": "ACTIVE",
         "titleProperty": "entityId"
       },
@@ -1076,7 +1248,7 @@
     "ZuhyoDeck": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1085,20 +1257,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "slideSurfaces",
+          "apiName": "parentDeck",
           "cardinality": "MANY",
-          "displayName": "slideSurfaces",
+          "displayName": "parentDeck",
           "linkTypeRid": "ri.ZuhyoDeck.deck-contains-slide-surface.ZuhyoSlideSurface",
           "objectTypeApiName": "ZuhyoSlideSurface",
           "status": "ACTIVE"
         },
         {
-          "apiName": "servingComponent",
+          "apiName": "authorizedDecks",
           "cardinality": "ONE",
-          "displayName": "servingComponent",
+          "displayName": "authorizedDecks",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ZuhyoAppviewComponent.appview-component-serves-deck.ZuhyoDeck",
-          "objectTypeApiName": "ZuhyoAppviewComponent",
+          "linkTypeRid": "ri.ZuhyoConsentRecord.consent-record-authorizes-deck.ZuhyoDeck",
+          "objectTypeApiName": "ZuhyoConsentRecord",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-zuhyo-to-repository-anchor.ZuhyoDeck",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-zuhyo-to-canonical-parent.ZuhyoDeck",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1116,6 +1306,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ZuhyoDeck.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1212,6 +1414,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ZuhyoDeck.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ZuhyoDeck.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "slideCount": {
             "dataType": {
               "type": "integer"
@@ -1255,10 +1481,10 @@
       },
       "sharedPropertyTypeMapping": {}
     },
-    "ZuhyoHostBoundary": {
+    "ZuhyoReleaseGate": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1267,20 +1493,28 @@
       },
       "linkTypes": [
         {
-          "apiName": "gatedArtifacts",
+          "apiName": "blockingGate",
           "cardinality": "MANY",
-          "displayName": "gatedArtifacts",
-          "linkTypeRid": "ri.ZuhyoHostBoundary.host-boundary-gates-wasm-artifact.ZuhyoWasmArtifact",
+          "displayName": "blockingGate",
+          "linkTypeRid": "ri.ZuhyoReleaseGate.release-gate-blocks-artifact.ZuhyoWasmArtifact",
           "objectTypeApiName": "ZuhyoWasmArtifact",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "requiredConsent",
+          "cardinality": "MANY",
+          "displayName": "requiredConsent",
+          "linkTypeRid": "ri.ZuhyoReleaseGate.release-gate-requires-consent.ZuhyoConsentRecord",
+          "objectTypeApiName": "ZuhyoConsentRecord",
           "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
-        "apiName": "ZuhyoHostBoundary",
+        "apiName": "ZuhyoReleaseGate",
         "datasources": [],
-        "description": "Definition of the app/host boundary governing state, migration, consent, and release gates per the shared office dapps design.",
-        "displayName": "Zuhyo Host Boundary",
+        "description": "A gate condition that must pass before a Zuhyo artifact can be released.",
+        "displayName": "Zuhyo Release Gate",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1289,24 +1523,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "boundaryName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BoundaryName",
-            "rid": "ri.ZuhyoHostBoundary.boundaryName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ZuhyoReleaseGate.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "consentRequired": {
+          "checkedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "ConsentRequired",
-            "rid": "ri.ZuhyoHostBoundary.consentRequired",
+            "displayName": "CheckedAt",
+            "rid": "ri.ZuhyoReleaseGate.checkedAt",
             "status": {
               "type": "active"
             },
@@ -1318,7 +1552,7 @@
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
-            "rid": "ri.ZuhyoHostBoundary.createdAt",
+            "rid": "ri.ZuhyoReleaseGate.createdAt",
             "status": {
               "type": "active"
             },
@@ -1330,7 +1564,7 @@
               "type": "boolean"
             },
             "displayName": "EgressPermitted",
-            "rid": "ri.ZuhyoHostBoundary.egressPermitted",
+            "rid": "ri.ZuhyoReleaseGate.egressPermitted",
             "status": {
               "type": "active"
             },
@@ -1342,7 +1576,7 @@
               "type": "string"
             },
             "displayName": "EntityId",
-            "rid": "ri.ZuhyoHostBoundary.entityId",
+            "rid": "ri.ZuhyoReleaseGate.entityId",
             "status": {
               "type": "active"
             },
@@ -1354,169 +1588,31 @@
               "type": "string"
             },
             "displayName": "ExecutionMode",
-            "rid": "ri.ZuhyoHostBoundary.executionMode",
+            "rid": "ri.ZuhyoReleaseGate.executionMode",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceStatus": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.ZuhyoHostBoundary.governanceStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "migrationVersion": {
+          "failureCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "MigrationVersion",
-            "rid": "ri.ZuhyoHostBoundary.migrationVersion",
+            "displayName": "FailureCount",
+            "rid": "ri.ZuhyoReleaseGate.failureCount",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "releaseGateStatus": {
+          "gateName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ReleaseGateStatus",
-            "rid": "ri.ZuhyoHostBoundary.releaseGateStatus",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "updatedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "UpdatedAt",
-            "rid": "ri.ZuhyoHostBoundary.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "validationDigest": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ValidationDigest",
-            "rid": "ri.ZuhyoHostBoundary.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          }
-        },
-        "rid": "ri.ZuhyoHostBoundary",
-        "status": "ACTIVE",
-        "titleProperty": "entityId"
-      },
-      "sharedPropertyTypeMapping": {}
-    },
-    "ZuhyoPublicationRecord": {
-      "implementsInterfaces": [],
-      "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
-          "actionTypes": {},
-          "links": {},
-          "properties": {},
-          "propertiesV2": {}
-        }
-      },
-      "linkTypes": [
-        {
-          "apiName": "publishedArtifact",
-          "cardinality": "ONE",
-          "displayName": "publishedArtifact",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ZuhyoWasmArtifact.wasm-artifact-has-publication-record.ZuhyoPublicationRecord",
-          "objectTypeApiName": "ZuhyoWasmArtifact",
-          "status": "ACTIVE"
-        }
-      ],
-      "objectType": {
-        "aliases": [],
-        "apiName": "ZuhyoPublicationRecord",
-        "datasources": [],
-        "description": "Provenance record tracking the publication of a Wasm artifact or deck.",
-        "displayName": "Zuhyo Publication Record",
-        "icon": {
-          "color": "#2D72D2",
-          "name": "cube",
-          "type": "blueprint"
-        },
-        "pluralDisplayName": "",
-        "primaryKey": "entityId",
-        "properties": {
-          "createdAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "CreatedAt",
-            "rid": "ri.ZuhyoPublicationRecord.createdAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "didIdentifier": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "DidIdentifier",
-            "rid": "ri.ZuhyoPublicationRecord.didIdentifier",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "egressPermitted": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "EgressPermitted",
-            "rid": "ri.ZuhyoPublicationRecord.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "entityId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EntityId",
-            "rid": "ri.ZuhyoPublicationRecord.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "executionMode": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ExecutionMode",
-            "rid": "ri.ZuhyoPublicationRecord.executionMode",
+            "displayName": "GateName",
+            "rid": "ri.ZuhyoReleaseGate.gateName",
             "status": {
               "type": "active"
             },
@@ -1528,43 +1624,43 @@
               "type": "string"
             },
             "displayName": "GovernanceStatus",
-            "rid": "ri.ZuhyoPublicationRecord.governanceStatus",
+            "rid": "ri.ZuhyoReleaseGate.governanceStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isPublic": {
+          "isPassed": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsPublic",
-            "rid": "ri.ZuhyoPublicationRecord.isPublic",
+            "displayName": "IsPassed",
+            "rid": "ri.ZuhyoReleaseGate.isPassed",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicationId",
-            "rid": "ri.ZuhyoPublicationRecord.publicationId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ZuhyoReleaseGate.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PublishedAt",
-            "rid": "ri.ZuhyoPublicationRecord.publishedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ZuhyoReleaseGate.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1576,7 +1672,7 @@
               "type": "timestamp"
             },
             "displayName": "UpdatedAt",
-            "rid": "ri.ZuhyoPublicationRecord.updatedAt",
+            "rid": "ri.ZuhyoReleaseGate.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1588,7 +1684,7 @@
               "type": "string"
             },
             "displayName": "ValidationDigest",
-            "rid": "ri.ZuhyoPublicationRecord.validationDigest",
+            "rid": "ri.ZuhyoReleaseGate.validationDigest",
             "status": {
               "type": "active"
             },
@@ -1596,7 +1692,7 @@
             "visibility": "NORMAL"
           }
         },
-        "rid": "ri.ZuhyoPublicationRecord",
+        "rid": "ri.ZuhyoReleaseGate",
         "status": "ACTIVE",
         "titleProperty": "entityId"
       },
@@ -1605,7 +1701,7 @@
     "ZuhyoSlideSurface": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1614,19 +1710,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentDeck",
+          "apiName": "slideSurfaces",
           "cardinality": "ONE",
-          "displayName": "parentDeck",
+          "displayName": "slideSurfaces",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.ZuhyoDeck.deck-contains-slide-surface.ZuhyoSlideSurface",
           "objectTypeApiName": "ZuhyoDeck",
           "status": "ACTIVE"
         },
         {
-          "apiName": "backingArtifacts",
+          "apiName": "sourceSlideSurface",
           "cardinality": "MANY",
-          "displayName": "backingArtifacts",
-          "linkTypeRid": "ri.ZuhyoSlideSurface.slide-surface-backed-by-wasm-artifact.ZuhyoWasmArtifact",
+          "displayName": "sourceSlideSurface",
+          "linkTypeRid": "ri.ZuhyoSlideSurface.slide-surface-compiles-to-wasm.ZuhyoWasmArtifact",
           "objectTypeApiName": "ZuhyoWasmArtifact",
           "status": "ACTIVE"
         }
@@ -1635,7 +1731,7 @@
         "aliases": [],
         "apiName": "ZuhyoSlideSurface",
         "datasources": [],
-        "description": "A single rendered slide surface within a Zuhyo deck, backed by a Wasm module.",
+        "description": "A single slide surface rendered via the CLJS appview or Wasm runtime.",
         "displayName": "Zuhyo Slide Surface",
         "icon": {
           "color": "#2D72D2",
@@ -1645,6 +1741,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ZuhyoSlideSurface.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "contentDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ContentDigest",
+            "rid": "ri.ZuhyoSlideSurface.contentDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1717,12 +1837,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ZuhyoSlideSurface.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "renderMode": {
             "dataType": {
               "type": "string"
             },
             "displayName": "RenderMode",
             "rid": "ri.ZuhyoSlideSurface.renderMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ZuhyoSlideSurface.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1764,18 +1908,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "wasmModulePath": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WasmModulePath",
-            "rid": "ri.ZuhyoSlideSurface.wasmModulePath",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.ZuhyoSlideSurface",
@@ -1787,7 +1919,7 @@
     "ZuhyoWasmArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1796,29 +1928,21 @@
       },
       "linkTypes": [
         {
-          "apiName": "supportedSurface",
+          "apiName": "compiledArtifacts",
           "cardinality": "ONE",
-          "displayName": "supportedSurface",
+          "displayName": "compiledArtifacts",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ZuhyoSlideSurface.slide-surface-backed-by-wasm-artifact.ZuhyoWasmArtifact",
+          "linkTypeRid": "ri.ZuhyoSlideSurface.slide-surface-compiles-to-wasm.ZuhyoWasmArtifact",
           "objectTypeApiName": "ZuhyoSlideSurface",
           "status": "ACTIVE"
         },
         {
-          "apiName": "publicationRecords",
-          "cardinality": "MANY",
-          "displayName": "publicationRecords",
-          "linkTypeRid": "ri.ZuhyoWasmArtifact.wasm-artifact-has-publication-record.ZuhyoPublicationRecord",
-          "objectTypeApiName": "ZuhyoPublicationRecord",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "gatingBoundary",
+          "apiName": "gatedArtifacts",
           "cardinality": "ONE",
-          "displayName": "gatingBoundary",
+          "displayName": "gatedArtifacts",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.ZuhyoHostBoundary.host-boundary-gates-wasm-artifact.ZuhyoWasmArtifact",
-          "objectTypeApiName": "ZuhyoHostBoundary",
+          "linkTypeRid": "ri.ZuhyoReleaseGate.release-gate-blocks-artifact.ZuhyoWasmArtifact",
+          "objectTypeApiName": "ZuhyoReleaseGate",
           "status": "ACTIVE"
         }
       ],
@@ -1826,7 +1950,7 @@
         "aliases": [],
         "apiName": "ZuhyoWasmArtifact",
         "datasources": [],
-        "description": "A compiled WebAssembly artifact produced by Amu selfhost for browser or Itonami OS execution.",
+        "description": "A compiled WebAssembly module produced by Amu selfhost for browser or OS execution.",
         "displayName": "Zuhyo Wasm Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1836,12 +1960,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "artifactName": {
+          "artifactPath": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactName",
-            "rid": "ri.ZuhyoWasmArtifact.artifactName",
+            "displayName": "ArtifactPath",
+            "rid": "ri.ZuhyoWasmArtifact.artifactPath",
             "status": {
               "type": "active"
             },
@@ -1860,12 +1984,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "byteSize": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ByteSize",
-            "rid": "ri.ZuhyoWasmArtifact.byteSize",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ZuhyoWasmArtifact.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1932,12 +2056,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetPlatform": {
+          "isQemuQualified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsQemuQualified",
+            "rid": "ri.ZuhyoWasmArtifact.isQemuQualified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetPlatform",
-            "rid": "ri.ZuhyoWasmArtifact.targetPlatform",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ZuhyoWasmArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ZuhyoWasmArtifact.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sizeBytes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "SizeBytes",
+            "rid": "ri.ZuhyoWasmArtifact.sizeBytes",
             "status": {
               "type": "active"
             },
@@ -1974,54 +2134,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiZuhyoGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiZuhyoGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-zuhyo-to-repository-anchor.ZuhyoDeck",
+          "objectTypeApiName": "ZuhyoDeck",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiZuhyoDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiZuhyoDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-zuhyo-to-canonical-parent.ZuhyoDeck",
+          "objectTypeApiName": "ZuhyoDeck",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiZuhyo",
-    "description": "Ontology for the Itonami Zuhyo presentation dapp covering slide decks, slide surfaces, Wasm artifacts, and publication provenance.",
+    "description": "Governed ontology for the Itonami Zuhyo presentation dapp covering slide decks, slide surfaces, Wasm artifacts, and release gates.",
     "displayName": "Itonami Zuhyo Presentation Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-zuhyo-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
