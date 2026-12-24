@@ -5,8 +5,8 @@
 
 ## 位置づけ
 
-app-slides は appview の面（slides-mcp-component、svelte→clj port 済み）。
-現状は自己宣言（`slides.state/app-info`）+ UI シェル。判定コアは
+app-slides の旧 appview（slides-mcp-component）は 2026-12-25 に退役した。
+その自己宣言（`slides.state/app-info`）の値は `scripts/check-core-wasm.py` に残す。判定コアは
 「面が宣言するメタデータの整合」—— **app-renrakusaki と同じ面宣言判定の
 共通展開**（JUN-128 の展開候補を実行）。
 
@@ -14,12 +14,13 @@ app-slides は appview の面（slides-mcp-component、svelte→clj port 済み�
 
 | 層 | 実体 | 状態 |
 |---|---|---|
-| 判定コア guest | `aiueos/slides_surface.cljk` — route-count は routes の数と一致 / kind は閉じた集合（appview/worker/component/app）/ source path の明示 / xrpc の claim と実設定の一貫 | **実装済み・実測** |
+| 判定コア guest | `aiueos/slides_surface.kotoba` — route-count は routes の数と一致 / kind は閉じた集合（appview/worker/component/app）/ source path の明示 / xrpc の claim と実設定の一貫 | **実装済み・実測** |
 | 記述子 | `aiueos/slides-surface.edn` | **実装済み** |
-| parity | `cljs/test/slides/surface_parity_test.cljk` — `state.cljs` の app-info ピン値が guest 規則を満たす、壊れた宣言は検出される | **実装済み・実測** |
+| parity | `scripts/check-core-wasm.py` — 退役した `state.cljs` の app-info の値が guest 規則を満たす、壊れた宣言は検出される | **実装済み・実測** |
 
-実測: `amu test aiueos/slides_surface.cljk` → **15/15**（jvm-kir / js / wasm）。
-parity → 6 assertions / 0 failures。
+実測: `amu test aiueos/slides_surface.kotoba` → **15/15**（jvm-kir / js / wasm、2026-10-20、拡張子が `.cljk` のとき）。
+2026-12-25: `.kotoba` に移し、`scripts/check-core-wasm.py` で Amu selfhost の Wasm を Chrome で実行した。
+宣言の fixture 5 件とゼロ引数テスト 5 件が一致し、kind の上限を変えた変異は不一致になる。
 
 ## 実測メモ（境界の正直な記録）
 
@@ -29,7 +30,7 @@ parity → 6 assertions / 0 failures。
 
 ## 未実装境界
 
-- slides のデッキ操作判定（現状 repo にドメインロジック無し — UI シェルのみ）。
+- slides のデッキ操作判定（デッキのモデルは `src/zuhyo/deck.kotoba`）。
 - 面宣言判定の**共通化**（contacts / slides 等の同形状 port 向け 1 つの判定コア
   へ統合）は fleet の別スライス候補 —— 本スライスは repo ごとの形を踏襲。
 - mon（DNA）化、aiueos session 載せ（fleet 共通）。

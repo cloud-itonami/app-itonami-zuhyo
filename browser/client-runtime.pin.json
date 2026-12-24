@@ -1,6 +1,6 @@
 {
   "module": "kotoba-lang/kotoba/lib/kotoba.wasmWebcomponent/src/kotoba-client-runtime.js",
   "path": "lib/kotoba.wasmWebcomponent/src/kotoba-client-runtime.js",
-  "revision": "ecbfc15b139280a0d2563a5375d69c9a11156dc2",
-  "sha256": "0926b63b9a80c956e9758fed2cf3159cf8a02f7edf4d3424c2b991dbb7897fc6"
+  "revision": "e58ae70b4bdc818b3feec767f7ac9908cd6e7a2c",
+  "sha256": "37e826338686eefbb2b9c7a731b73c53f7f5d6864158c0790edad60f25682d6d"
 }

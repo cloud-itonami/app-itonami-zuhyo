@@ -5,8 +5,7 @@ on:
       - 'browser/**'
       - 'src/**'
       - 'scripts/**'
-      - 'appview/slides-mcp-component/client-runtime.pin.json'
-      - 'appview/slides-mcp-component/cljs/public/.well-known/did.json'
+      - 'aiueos/**'
       - '.github/workflows/browser-selfhost.yml'
 permissions:
   contents: read
@@ -32,7 +31,7 @@ jobs:
           git -C "$root/amu" checkout --quiet --detach FETCH_HEAD
           printf '%s  %s\n' '2c551579c06a0228029bb06bae177e93126ecbbc37d636d693c471dbac8d1536' "$root/amu/seed/bootstrap/aarch64-macos/amu-full-root.macho" | shasum -a 256 -c -
           git init -q "$root/broker"
-          git -C "$root/broker" fetch --quiet --depth=1 --filter=blob:none https://github.com/kotoba-lang/kotoba.git ecbfc15b139280a0d2563a5375d69c9a11156dc2
+          git -C "$root/broker" fetch --quiet --depth=1 --filter=blob:none https://github.com/kotoba-lang/kotoba.git e58ae70b4bdc818b3feec767f7ac9908cd6e7a2c
           git init -q "$root/policy"
           git -C "$root/policy" fetch --quiet --depth=1 --filter=blob:none https://github.com/kotoba-lang/kotoba.git c28c8b551d696df780dddff5064ac530ae29ff2f
           git init -q "$root/storage"
@@ -45,6 +44,7 @@ jobs:
           payload="$RUNNER_TEMP/office-payload"
           mkdir -p "$payload/amu/scripts/seed"
           python3 scripts/build-browser.py "$root/amu" "$root/broker" "$root/policy" "$root/storage" "$payload/build"
+          node scripts/check-client-runtime-contract.mjs "$payload/build/kotoba-client-runtime.js" browser/client-runtime.pin.json "$payload/build/client-runtime.json" https://zuhyo.itonami.app
           cp "$root/amu/scripts/seed/check-wasm32-browser.py" "$payload/amu/scripts/seed/"
           mkdir -p "$payload/shared"
           git -C "$root/storage" show d569c4cc7e884c58dc5867c38731c9465bac70dc:scripts/check-office-corrupt-recovery.py > "$payload/shared/check-office-corrupt-recovery.py"
