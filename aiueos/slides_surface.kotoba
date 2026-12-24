@@ -1,8 +1,8 @@
 (ns slides.surface
   "appview 面宣言の判定コア — itonami dapp bundle（pure, :effects #{}）。
 
-  appview surface が自己宣言するメタデータ（正本:
-  appview/slides-mcp-component/cljs/src/slides/state.cljs の app-info）の
+  画面が自己宣言するメタデータ（元は 2026-12-25 に退役した cljs appview の
+  app-info。値は scripts/check-core-wasm.py の fixture に残す）の
   **整合判定**。宣言はツールが読む記述子であり、過少宣言・捏造を検出する。
 
   - route-count は宣言の数と実際の routes の数が一致する
@@ -20,7 +20,7 @@
   実行 host はスカラーのみ = KIR v3 / i64/direct ABI（kernel/selfhost 両対応）。
 
   テストはゼロ引数 test-*、戻り 1/0:
-  <amu> test aiueos/slides_surface.cljk"
+  <amu> test aiueos/slides_surface.kotoba"
   (:export [main route-count-ok kind-ok surface-judgment
             test-count test-count-bad test-kind test-surface test-fail-closed]))
 

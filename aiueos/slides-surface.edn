@@ -1,11 +1,11 @@
 ;; app-slides — itonami（dapp）の aiueos アプリ記述子（notes.edn 形）。
-;; 判定コアは aiueos/slides_surface.cljk（appview 面宣言の整合判定）。
-;; 正本は appview/slides-mcp-component/cljs/src/slides/state.cljs（app-info）。
+;; 判定コアは aiueos/slides_surface.kotoba（appview 面宣言の整合判定）。
+;; 元の宣言（退役した cljs appview の app-info）は scripts/check-core-wasm.py の fixture にある。
 ;; pure（:effects #{}）。
 {:aiueos/component :app/slides-surface
  :aiueos/kind :app
  :aiueos/trust :untrusted
- :aiueos/source "slides_surface.cljk"
+ :aiueos/source "slides_surface.kotoba"
  :aiueos/wasm "slides_surface.wasm"
  :aiueos/entry "main"
  :aiueos/args []
